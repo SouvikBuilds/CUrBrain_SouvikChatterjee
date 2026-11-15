@@ -10,7 +10,7 @@ vector<int>mergeSortedArrays(vector<int>m, vector<int>n, int length1, int length
     }else if(m.size() == 0 && n.size() != 0){
         return n;
     }else if(m.size() != 0 && n.size() == 0){
-        return n;
+        return m;
     }
 
     
