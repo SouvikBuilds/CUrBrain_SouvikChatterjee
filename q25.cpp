@@ -1,69 +1,62 @@
-#include <iostream>
+#include<iostream>
+#include <algorithm>
 #include <vector>
 #include <climits>
-#include <algorithm>
-
+#include <tuple>
 using namespace std;
 
-vector<int> findArray(vector<int> temp, int target) {
+tuple<int,int>getTemp(vector<int>temperatures,int target){
     int low = 0;
-    int high = temp.size() - 1;
-
-    vector<int> tupleTemp;
+    int high = temperatures.size()-1;
+    
     int bestDiff = INT_MAX;
+    tuple<int,int>wantedTemp = {0,0};
 
-    while(low < high) {
-        int currentSum = temp[low] + temp[high];
-        int currentDiff = abs(currentSum - target);
 
-        if(currentDiff < bestDiff) {
-            bestDiff = currentDiff;
-            tupleTemp.clear();
-            tupleTemp.push_back(temp[low]);
-            tupleTemp.push_back(temp[high]);
-        }
-
-        if(currentSum < target) {
+    while(low<=high){
+        int currentSum = temperatures[low]+temperatures[high];
+        int currentDifference = abs(target-currentSum);
+        if(currentDifference<bestDiff){
+            bestDiff = currentDifference;
+            wantedTemp = {
+                temperatures[low],
+                temperatures[high]
+            };
+        } 
+        
+        if(currentSum<target){
             low++;
-        }
-        else if(currentSum > target) {
+        }else if(currentSum>target){
             high--;
-        }
-        else {
+        }else{
             break;
         }
     }
-
-    return tupleTemp;
+    
+    return wantedTemp;
+    
 }
-int main() {
-    int n, target;
 
-    cout << "Enter number of elements: ";
-    cin >> n;
+int main(){
+    int n;
+    cout<<"Enter No of temperatures: ";
+    cin>>n;
 
-    vector<int> nums;
+    vector<int>temp;
 
-    for(int i = 0; i < n; i++) {
+    for(int i = 0; i<n; i++){
         int val;
-        cout << "Enter value " << i + 1 << ": ";
-        cin >> val;
-        nums.push_back(val);
+        cout<<"Enter Temperature "<<i+1<<": ";
+        cin>>val;
+        temp.push_back(val);
     }
 
-    sort(nums.begin(), nums.end());
+    int target;
+    cout<<"Enter value of target: ";
+    cin>>target;
 
-    cout << "Enter target: ";
-    cin >> target;
-
-    vector<int> result = findArray(nums, target);
-
-    cout << "Closest pair: ";
-    for(int num : result) {
-        cout << num << " ";
-    }
-
-    cout << endl;
-
+    tuple<int,int>result = getTemp(temp,target);
+    cout<<"Temp 1: "<<get<0>(result)<<" "<<"Temp 2: "<<get<1>(result)<<endl;
+    
     return 0;
 }
